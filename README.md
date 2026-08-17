@@ -74,14 +74,14 @@ reachable from it.
 `terraform plan` reports 28 resources to create, and the two outputs that will only be known
 afterwards:
 
-![Terraform plan](docs/terraform-plan.png)
+![Terraform plan](docs/terraform-plan.webq)
 
 ### 2. Apply, then check the load balancer
 
 After roughly five minutes the ALB answers. The page prints the hostname of whichever instance
 handled the request:
 
-![Application in the browser](docs/alb-browser.png)
+![Application in the browser](docs/alb-browser.webp)
 
 Note the address: `ip-10-0-11-15` is a **private** address inside the VPC. The server answering
 this request is not reachable from the internet.
@@ -92,13 +92,13 @@ The Auto Scaling Group initially ran a single instance, so there was nothing to 
 Raising `desired_capacity` to 2 shows the part of Terraform that matters day to day — it changes
 only what differs, leaving the other 27 resources untouched:
 
-![Terraform plan showing one change](docs/terraform-plan-change.png)
+![Terraform plan showing one change](docs/terraform-plan-change.webp)
 
 ### 4. Verify load balancing
 
 Ten requests, alternating cleanly between the two instances — one in each Availability Zone:
 
-![Load balancing across two instances](docs/load-balancing.png)
+![Load balancing across two instances](docs/load-balancing.webp)
 
 ## The deployed infrastructure
 
@@ -107,28 +107,28 @@ Ten requests, alternating cleanly between the two instances — one in each Avai
 Six subnets over two AZs, with the private route table pointing at the NAT Gateway and only the
 public route table reaching the Internet Gateway:
 
-![VPC resource map](docs/vpc-resource-map.png)
+![VPC resource map](docs/vpc-resource-map.webp)
 
 ### Auto Scaling Group and target health
 
 Two of two instances healthy, spread across two Availability Zones:
 
-![Auto Scaling Group](docs/asg.png)
+![Auto Scaling Group](docs/asg.webp)
 
-![Target group health](docs/target-group.png)
+![Target group health](docs/target-group.webp)
 
 ### Instances have no public IP
 
 This is the point of the whole exercise. Both instances are running and serving traffic, and both
 have an empty **Public IPv4 address** column:
 
-![EC2 instances without public IPs](docs/instances.png)
+![EC2 instances without public IPs](docs/instances.webp)
 
 ### Database
 
 RDS MySQL in the private DB subnets, not publicly accessible:
 
-![RDS instance](docs/rds.png)
+![RDS instance](docs/rds.webp)
 
 ## Usage
 

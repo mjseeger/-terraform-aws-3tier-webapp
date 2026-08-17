@@ -25,6 +25,12 @@ module "compute" {
   public_subnet_ids = module.network.public_subnet_ids
   app_subnet_ids    = module.network.app_subnet_ids
   instance_type     = var.instance_type
+
+  # Two instances across two AZs, so the load balancer actually has
+  # something to distribute and one AZ failure doesn't take the app down.
+  min_size         = var.min_size
+  desired_capacity = var.desired_capacity
+  max_size         = var.max_size
 }
 
 module "database" {

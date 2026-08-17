@@ -74,7 +74,7 @@ reachable from it.
 `terraform plan` reports 28 resources to create, and the two outputs that will only be known
 afterwards:
 
-![Terraform plan](docs/terraform-plan.webq)
+![Terraform plan](docs/terraform-plan.webp)
 
 ### 2. Apply, then check the load balancer
 
